@@ -8,4 +8,4 @@ User-agent: *
 Allow: /
 
 # Generated at build time by the sitemap plugin in vite.config.js.
-Sitemap: https://butter.example/sitemap.xml
+Sitemap: https://meltingbutter.paramam.works/sitemap.xml

@@ -10,7 +10,7 @@ const partialsDir = path.join(root, 'src', 'partials');
  * The public origin. Set this to the real domain before launch — canonical
  * tags, the sitemap and structured data are all built from it.
  */
-const SITE_URL = 'https://butter.example';
+const SITE_URL = 'https://meltingbutter.paramam.works';
 
 /**
  * Inlines `<!-- include: name.html -->` comments from src/partials.
