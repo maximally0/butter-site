@@ -14,8 +14,10 @@
   NODE_VERSION = "22"
 
 [build.processing]
-  # Netlify injects its "Powered by Netlify" badge script during post-processing.
-  # Skipping processing keeps the markup exactly as the build emits it.
+  # Netlify's HTML asset processing is off: Vite already emits hashed, minified
+  # assets, so a second pass only risks touching markup the build curated.
+  # The "Powered by Netlify" badge is a separate site-level toggle (hud_enabled),
+  # not a build-processing artefact — turning processing off does not remove it.
   skip_processing = true
 
 # Hashed assets and self-hosted fonts never change under the same name.
