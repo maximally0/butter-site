@@ -1,0 +1,26 @@
+{
+  "name": "butter-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Butter — open-source AI discovery and visibility platform. Marketing site.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maximally0/butter-site.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "vendor": "node scripts/vendor-assets.mjs",
+    "images": "node scripts/images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1"
+  }
+}

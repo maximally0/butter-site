@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Integrations — engine coverage and what each one returns | Butter</title>
+    <meta
+      name="description"
+      content="Which answer engines Butter tracks, what each one exposes, how Butter reads your site, and how to add a provider that is not on the list."
+    />
+    <!-- include: head-assets.html -->
+    <link rel="stylesheet" href="/src/styles/pages/product.css" />
+    <link rel="stylesheet" href="/src/styles/responsive.css" />
+  </head>
+
+  <body>
+    <!-- include: header.html -->
+
+    <main id="main">
+      <section class="phero">
+        <div class="wrap phero-grid phero-single">
+          <div>
+            <h1>Every engine, and what each one actually returns.</h1>
+            <p class="lede">
+              Engines disagree about what they will tell you. One returns citations, another only the
+              brands it named, a third gates history behind a paid tier. This page states which is
+              which, rather than showing a row of logos and implying parity.
+            </p>
+            <div class="phero-actions">
+              <a class="btn btn-primary" href="/monitoring">See the tracked data <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="btn btn-ghost" href="/developers">Build an adapter <i class="ri-code-s-slash-line" aria-hidden="true"></i></a>
+            </div>
+            <div class="phero-facts">
+              <span>4 engines available</span>
+              <span>1 in review</span>
+              <span>1 planned</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coverage matrix -->
+      <section class="band" style="padding-top: 0">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Coverage, per engine.</h2>
+            <div class="desc">
+              <p>
+                Available means the engine runs in the sample workspace today and its answers are
+                recorded. In review means coverage exists but is being checked before it is offered.
+                Planned means the adapter is not written yet.
+              </p>
+            </div>
+          </div>
+
+          <div class="plate" style="margin-top: 36px; padding: var(--sp-2) var(--sp-5); overflow-x: auto">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Engine</th>
+                  <th class="th">Prompts</th>
+                  <th class="th">Citations</th>
+                  <th class="th">History</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ti">ChatGPT</td>
+                  <td class="th num">32</td>
+                  <td class="th num">184</td>
+                  <td class="th">30 days</td>
+                  <td><span class="sdot sdot-ok"></span> Available</td>
+                </tr>
+                <tr>
+                  <td class="ti">Gemini</td>
+                  <td class="th num">32</td>
+                  <td class="th num">141</td>
+                  <td class="th">30 days</td>
+                  <td><span class="sdot sdot-ok"></span> Available</td>
+                </tr>
+                <tr>
+                  <td class="ti">Perplexity</td>
+                  <td class="th num">32</td>
+                  <td class="th num">203</td>
+                  <td class="th">30 days</td>
+                  <td><span class="sdot sdot-ok"></span> Available</td>
+                </tr>
+                <tr>
+                  <td class="ti">Google AI Overviews</td>
+                  <td class="th num">32</td>
+                  <td class="th num">96</td>
+                  <td class="th">30 days</td>
+                  <td><span class="sdot sdot-ok"></span> Available</td>
+                </tr>
+                <tr>
+                  <td class="ti">Copilot Search</td>
+                  <td class="th num">32</td>
+                  <td class="th num">—</td>
+                  <td class="th">—</td>
+                  <td><span class="sdot sdot-warn"></span> In review</td>
+                </tr>
+                <tr>
+                  <td class="ti">Claude</td>
+                  <td class="th num">—</td>
+                  <td class="th num">—</td>
+                  <td class="th">—</td>
+                  <td><span class="sdot sdot-idle"></span> Planned</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card" style="margin-top: 18px; display: flex; gap: 12px; align-items: flex-start">
+            <i class="ri-shield-check-line" aria-hidden="true" style="font-size: 18px; color: var(--bd); margin-top: 2px"></i>
+            <p class="muted" style="font-size: 13.5px; line-height: 1.6; max-width: 760px">
+              <b style="color: var(--brown)">Coverage is verified before it is claimed.</b>
+              Copilot Search is listed as in review because its coverage is still being checked
+              against real answers. While it is in that state, nothing from it is reported in your
+              workspace — an empty column is honest, an estimated one is not.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What Butter reads -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="sh">
+            <h2>What Butter reads on your site.</h2>
+            <div class="desc">
+              <p>
+                Monitoring needs only your prompts. Research needs your site, because a finding is a
+                comparison between the page an engine cited and the page you published.
+              </p>
+            </div>
+          </div>
+
+          <div class="plate" style="margin-top: 36px; padding: var(--sp-2) var(--sp-5); overflow-x: auto">
+            <table class="tbl">
+              <thead>
+                <tr><th>Input</th><th>What Butter does with it</th><th class="th">If it is missing</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ti">sitemap.xml</td>
+                  <td>Finds the pages that could answer a prompt, and which are new</td>
+                  <td class="th">Crawls from the homepage instead, slower</td>
+                </tr>
+                <tr>
+                  <td class="ti">robots.txt</td>
+                  <td>Checks whether AI crawlers are allowed on the paths that matter</td>
+                  <td class="th">Technical findings are marked unverified</td>
+                </tr>
+                <tr>
+                  <td class="ti">llms.txt</td>
+                  <td>Reads your own summary of the site, if you publish one</td>
+                  <td class="th">Read from page copy only</td>
+                </tr>
+                <tr>
+                  <td class="ti">Page content</td>
+                  <td>Compares your paragraphs with the ones each answer cited</td>
+                  <td class="th">Page-level findings stop, monitoring continues</td>
+                </tr>
+                <tr>
+                  <td class="ti">Structured data</td>
+                  <td>Reads the entities you declare, so brand facts can be checked against them</td>
+                  <td class="th">Brand accuracy falls back to your pages</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Adding an engine -->
+      <section class="band">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Adding an engine that is not on the list.</h2>
+            <div class="desc">
+              <p>
+                An engine is an adapter, not a special case. If it can answer a prompt and return
+                text, it can be tracked — including an internal model you run yourself.
+              </p>
+            </div>
+          </div>
+
+          <div class="three" style="margin-top: 40px">
+            <div class="card">
+              <div class="lbl">01 · Describe it</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">Name and endpoint</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                Which engine it is, how a prompt is sent, and where the credentials come from. Your
+                key, your environment, your secret store.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">02 · Map the response</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">Text, brands, citations</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                Say which field holds the answer, and how to spot brand names and cited URLs in it.
+                Anything it cannot return stays empty rather than being guessed.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">03 · Run it</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">Same four objects</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                The adapter writes answers and citations like every other one, so dashboards, ranks
+                and opportunities work without further change.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="faq">
+            <div>
+              <h2>Questions about coverage.</h2>
+              <p class="muted" style="margin-top: 12px; font-size: 14.5px; max-width: 280px">
+                What is tracked, what is not, and why the difference is stated.
+              </p>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>Why is an engine listed as in review? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  Because its responses have not been checked against enough real prompts to state
+                  what it reliably returns. An integration in that state is excluded from the numbers
+                  rather than folded into them.
+                </p>
+              </details>
+              <details>
+                <summary>Do you track Google search results too? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  No. Butter tracks answers that an engine wrote, including AI Overviews. Classic
+                  blue-link rankings are a different measurement, and several tools already do it
+                  well.
+                </p>
+              </details>
+              <details>
+                <summary>What happens when an engine changes its output? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  The adapter keeps the raw response, so a change shows up as a difference in the
+                  records rather than as a silent drop to zero. You can read the before and after.
+                </p>
+              </details>
+              <details>
+                <summary>Are integrations the same in the open build? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  Yes. There is no paid tier that unlocks coverage. An engine is available to every
+                  deployment once its adapter is written and checked.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="ctaband">
+        <div class="wrap">
+          <div class="in">
+            <div>
+              <h2>Track the engines your buyers actually use.</h2>
+              <p>Start with the questions that matter to your category, and add engines as you go.</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/pricing">Book a demo <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="btn btn-ghost" href="/monitoring">See what is recorded</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include: footer.html -->
+  </body>
+</html>

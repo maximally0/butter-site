@@ -1,0 +1,53 @@
+# Butter — deployment configuration.
+#
+# The site is a Vite multi-page static build: one HTML entry per route, no
+# server. Netlify's pretty-URL pass resolves /pricing to /pricing.html, which is
+# why every internal link is extensionless — keep that pass enabled or the
+# whole navigation 404s.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Matches .nvmrc so local and CI builds use the same runtime.
+  NODE_VERSION = "22"
+
+[build.processing]
+  skip_processing = false
+
+# Hashed assets and self-hosted fonts never change under the same name.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# HTML must revalidate, so a deploy is visible immediately.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Unknown paths get the branded 404, not a Netlify holding page.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

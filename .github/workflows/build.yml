@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # The build succeeds even if a plugin silently stops emitting something,
+      # so the artefacts that SEO and social sharing depend on are asserted
+      # rather than assumed.
+      - name: Check build artefacts
+        run: |
+          set -e
+          test -f dist/index.html
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+          test -f dist/images/og-card.png
+          test -f dist/404.html
+          pages=$(ls dist/*.html | wc -l)
+          echo "HTML files: $pages"
+          test "$pages" -ge 11
+          urls=$(grep -c '<loc>' dist/sitemap.xml)
+          echo "Sitemap URLs: $urls"
+          test "$urls" -ge 11
+
+      # A page that silently loses its canonical or og:image is worse than a
+      # failing build, because nothing looks broken.
+      - name: Check SEO tags on every page
+        run: |
+          set -e
+          for f in dist/*.html; do
+            case "$f" in
+              dist/404.html|dist/og-card.html) continue ;;
+            esac
+            grep -q 'rel="canonical"' "$f" || { echo "missing canonical: $f"; exit 1; }
+            grep -q 'og:image' "$f" || { echo "missing og:image: $f"; exit 1; }
+            grep -q 'application/ld+json' "$f" || { echo "missing JSON-LD: $f"; exit 1; }
+          done
+          echo "SEO tags present on all pages"

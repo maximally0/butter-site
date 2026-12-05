@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Developers — the data model, API, MCP and Git delivery | Butter</title>
+    <meta
+      name="description"
+      content="Butter exposes one data model everywhere: prompts, answers, citations, opportunities and actions. Query it over the API, run it from an MCP client, or deliver changes as pull requests."
+    />
+    <!-- include: head-assets.html -->
+    <link rel="stylesheet" href="/src/styles/pages/product.css" />
+    <!-- The tabbed code surface (.dev/.devtabs/.devpanel) is shared with the
+         homepage, which owns it today. Linked rather than duplicated. -->
+    <link rel="stylesheet" href="/src/styles/pages/home.css" />
+    <link rel="stylesheet" href="/src/styles/responsive.css" />
+  </head>
+
+  <body>
+    <!-- include: header.html -->
+
+    <main id="main">
+      <section class="phero">
+        <div class="wrap phero-grid phero-single">
+          <div>
+            <h1>Build on the same data the product reads.</h1>
+            <p class="lede">
+              Butter is open source, and everything it records is reachable. Four objects cover the
+              whole workflow — answers, citations, opportunities and actions — and the interface uses
+              the same ones the API returns. Query them, act on them, or deliver changes through Git.
+            </p>
+            <div class="phero-actions">
+              <a class="btn btn-primary" href="/monitoring">See what is recorded <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="btn btn-ghost" href="https://github.com/"><i class="ri-github-fill" aria-hidden="true"></i> View GitHub</a>
+            </div>
+            <div class="phero-facts">
+              <span>4 objects</span>
+              <span>HTTP API</span>
+              <span>MCP</span>
+              <span>Self-hosted</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The data model -->
+      <section class="band" style="padding-top: 0">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Five objects, one shape.</h2>
+            <div class="desc">
+              <p>
+                Read an answer and its citations, then the opportunity that follows from them, then the
+                action that closes it. Nothing is stored twice and nothing is derived on the client.
+              </p>
+            </div>
+          </div>
+
+          <div class="three" style="margin-top: 40px">
+            <div class="card">
+              <div class="lbl">01 · Prompt</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">The question</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                The text a buyer types, with the topic it belongs to and how often it runs. Suggested
+                from your site and your category, then edited by you.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">02 · Answer</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">What came back</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                The recorded response, the engine and model that produced it, the timestamp, and the
+                brands it named in the order it named them.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">03 · Citation</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">What it read</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                A URL cited in an answer, the domain it belongs to, and how many answers reached for
+                it. This is the link between a claim and a page.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">04 · Opportunity</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">What to change</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                A finding with its type, the page it affects, the evidence behind it and the reason it
+                ranked where it did.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">05 · Action</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">What was done</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                The draft, where it was delivered, its review state, and the measurement taken after it
+                shipped.
+              </p>
+            </div>
+            <div class="card">
+              <div class="lbl">Outside the five</div>
+              <h3 style="margin: 6px 0 8px; font-size: 19px">Jobs and readings</h3>
+              <p class="muted" style="font-size: 13.5px; line-height: 1.6">
+                Scheduled runs and their status live beside the data, not inside it, so an export is
+                always clean records rather than a mixed log.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Surfaces -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Three ways to reach it.</h2>
+            <div class="desc">
+              <p>
+                The same objects are available over HTTP, through an MCP client, and through Git. Pick
+                the one that fits where the work already happens.
+              </p>
+            </div>
+          </div>
+
+          <div class="dev" data-tabs style="margin-top: 40px">
+            <div>
+              <div class="devtabs" role="tablist" aria-label="Developer surfaces">
+                <button class="t" type="button" role="tab" aria-selected="true" data-tab="dv-api">API</button>
+                <button class="t" type="button" role="tab" aria-selected="false" data-tab="dv-mcp">MCP</button>
+                <button class="t" type="button" role="tab" aria-selected="false" data-tab="dv-git">GitHub</button>
+              </div>
+
+              <div class="devpanel is-active" data-panel="dv-api">
+                <div class="codepane">
+                  <div class="codeh"><i class="ri-braces-line" aria-hidden="true"></i> Response · opportunity <span>v1</span></div>
+<pre class="code">{
+  <span class="k">"id"</span>: <span class="s">"opp_4c19"</span>,
+  <span class="k">"type"</span>: <span class="s">"new_page"</span>,
+  <span class="k">"page"</span>: <span class="s">"/docs/api/payouts"</span>,
+  <span class="k">"priority"</span>: <span class="s">"high"</span>,
+  <span class="k">"evidence"</span>: { <span class="k">"answers"</span>: <span class="n">5</span>, <span class="k">"sources"</span>: <span class="n">4</span> },
+  <span class="k">"reason"</span>: <span class="s">"none of the 5 answers name the brand"</span>,
+  <span class="k">"action"</span>: { <span class="k">"id"</span>: <span class="s">"act_8f21"</span>, <span class="k">"status"</span>: <span class="s">"in_review"</span> }
+}</pre>
+                </div>
+              </div>
+
+              <div class="devpanel" data-panel="dv-mcp">
+                <div class="codepane">
+                  <div class="codeh"><i class="ri-plug-line" aria-hidden="true"></i> Tool result · read_opportunities <span>self-hosted</span></div>
+<pre class="code">{
+  <span class="k">"workspace"</span>: <span class="s">"rubicon"</span>,
+  <span class="k">"open"</span>: <span class="n">20</span>,
+  <span class="k">"top"</span>: {
+    <span class="k">"title"</span>: <span class="s">"Payout splits: no page answers it"</span>,
+    <span class="k">"type"</span>: <span class="s">"new_page"</span>,
+    <span class="k">"priority"</span>: <span class="s">"high"</span>
+  }
+}</pre>
+                </div>
+              </div>
+
+              <div class="devpanel" data-panel="dv-git">
+                <div class="codepane">
+                  <div class="codeh"><i class="ri-git-branch-line" aria-hidden="true"></i> Pull request body <span>yours</span></div>
+<pre class="code">## Payout splits: comparison page
+
+< Rendered from opp_4c19.
+
+- **Why it ranked first** — 5 answers, 0 naming Rubicon
+- **Missing from** — northgate.com/docs/payouts,
+  g2.com/categories/payment-processing
+- **Proposed** — split modes, settlement timing, per-seller
+  balances, each claim linked to a source
+
+Nothing merges without a reviewer. Re-runs on merge.</pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="devnotes">
+              <div class="note">
+                <h3><i class="ri-database-2-line" aria-hidden="true"></i> Read the data model</h3>
+                <p>Plain objects. Query answers by engine, provider or date range without joining anything.</p>
+              </div>
+              <div class="note">
+                <h3><i class="ri-robot-2-line" aria-hidden="true"></i> Point an agent at it</h3>
+                <p>An MCP client can read opportunities and start a run inside its own conversation.</p>
+              </div>
+              <div class="note">
+                <h3><i class="ri-git-repository-line" aria-hidden="true"></i> Deliver through Git</h3>
+                <p>Drafts open as branches and pull requests in your repository, landing where your site already builds from.</p>
+              </div>
+              <div class="note">
+                <h3><i class="ri-lock-2-line" aria-hidden="true"></i> Keys stay in your deployment</h3>
+                <p>Provider credentials sit in the environment you run, behind the secret store you already use.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Access -->
+      <section class="band">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Access and storage.</h2>
+            <div class="desc">
+              <p>
+                Access is scoped to a workspace. What Butter reads and what it writes are separate, so
+                a read-only integration cannot change a page by accident.
+              </p>
+            </div>
+          </div>
+
+          <div class="plate" style="margin-top: 36px; padding: var(--sp-2) var(--sp-5); overflow-x: auto">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Surface</th>
+                  <th>Read</th>
+                  <th>Write</th>
+                  <th class="th">Lives in</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ti">Workspace API</td>
+                  <td>Answers, citations, opportunities, actions</td>
+                  <td>Prompts, competitor list, action state</td>
+                  <td class="th">Your deployment</td>
+                </tr>
+                <tr>
+                  <td class="ti">MCP client</td>
+                  <td>Opportunities and their evidence</td>
+                  <td>Starts research or a draft — never publishes</td>
+                  <td class="th">Your assistant</td>
+                </tr>
+                <tr>
+                  <td class="ti">Git delivery</td>
+                  <td>Your repository and site</td>
+                  <td>Branches and pull requests</td>
+                  <td class="th">Your repository</td>
+                </tr>
+                <tr>
+                  <td class="ti">Provider keys</td>
+                  <td>Your account with each engine</td>
+                  <td>—</td>
+                  <td class="th">Your secret store</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin-top: 14px; font-size: 12.5px">
+            Exact routes and flags are documented in the repository. This page describes the shape of
+            the data, not a frozen specification.
+          </p>
+        </div>
+      </section>
+
+      <!-- Self-hosting -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="sh">
+            <h2>What self-hosting asks of you.</h2>
+            <div class="desc">
+              <p>
+                No seat count, no subscription. You provide the machine, the database and the provider
+                keys; Butter does the rest and phones home to nobody.
+              </p>
+            </div>
+          </div>
+
+          <div class="plate" style="margin-top: 36px; padding: var(--sp-2) var(--sp-5); overflow-x: auto">
+            <table class="tbl">
+              <thead>
+                <tr><th>Requirement</th><th>What it means</th><th class="th">Who owns it</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="ti">Runtime</td><td>A container host, VPS or platform instance that can run a scheduled worker</td><td class="th">Your team</td></tr>
+                <tr><td class="ti">Database</td><td>Postgres for answers, citations and actions</td><td class="th">Your team</td></tr>
+                <tr><td class="ti">Provider keys</td><td>An account and key with each engine you want to track, for its usage cost</td><td class="th">Your team</td></tr>
+                <tr><td class="ti">Repository access</td><td>A token that may open branches and pull requests, if you want Git delivery</td><td class="th">Your team</td></tr>
+                <tr><td class="ti">Upgrades</td><td>Pull a new release and redeploy. Nothing is held back from the open build</td><td class="th">Your team</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="band">
+        <div class="wrap">
+          <div class="faq">
+            <div>
+              <h2>Questions from developers.</h2>
+              <p class="muted" style="margin-top: 12px; font-size: 14.5px; max-width: 280px">
+                If your question is not here, the repository answers the rest.
+              </p>
+            </div>
+            <div class="faq-list">
+              <details>
+                <summary>Is the API stable enough to build on? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  The four objects and their relationships are the stable part — Butter's own interface
+                  reads them. Field names may still change before a tagged release, so pin the version
+                  you build against and read the changelog on upgrade.
+                </p>
+              </details>
+              <details>
+                <summary>Can I use it without running a database? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  No. Answers, citations and the action history are the product; they need somewhere to
+                  live. A managed Postgres instance is enough, and it can sit on the same machine.
+                </p>
+              </details>
+              <details>
+                <summary>Does MCP let an agent publish changes? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  It can read opportunities and ask for a draft. Delivery still goes through the same
+                  review step as everything else: a branch and a pull request, merged by a person.
+                </p>
+              </details>
+              <details>
+                <summary>What does it send back to you? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  Nothing. There is no telemetry and no licence check. Your deployment reports to your
+                  own monitoring, which also means we cannot see your health for you.
+                </p>
+              </details>
+              <details>
+                <summary>Which language is it written in? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>
+                  Read the repository. This site deliberately does not restate the stack, because a
+                  marketing page is the wrong place to learn whether a dependency suits you.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="ctaband">
+        <div class="wrap">
+          <div class="in">
+            <div>
+              <h2>Run it, or have it run for you.</h2>
+              <p>The software is the same either way. Implementation just takes the infrastructure off your plate.</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/pricing">Book a demo <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="btn btn-ghost" href="https://github.com/"><i class="ri-github-fill" aria-hidden="true"></i> View GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include: footer.html -->
+
+    <script type="module">
+      document.querySelectorAll('[data-tabs]').forEach((group) => {
+        const tabs = [...group.querySelectorAll('[role="tab"]')];
+        const panels = [...group.querySelectorAll('[data-panel]')];
+
+        const select = (tab) => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab.dataset.tab));
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => select(tab));
+          tab.addEventListener('keydown', (event) => {
+            const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+            if (!step) return;
+            event.preventDefault();
+            const next = tabs[(index + step + tabs.length) % tabs.length];
+            next.focus();
+            select(next);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

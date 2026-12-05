@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Butter — responsive correction layer
+   --------------------------------------------------------------------------
+   PURPOSE
+   Corrects the responsive behaviour of the Butter marketing site across the
+   three breakpoints defined in the design system (1150 / 900 / 640).
+
+   HOW TO USE
+   Load this file AFTER the page styles it corrects, e.g.
+
+       <link rel="stylesheet" href="/styles/butter-base.css">
+       <link rel="stylesheet" href="/styles/butter-responsive.css">
+
+   It only touches layout at breakpoints; nothing here changes desktop.
+
+   TOKENS
+   Reads the design-system custom properties where possible and falls back to
+   the documented values, so it is safe to load on its own:
+     --gut    page gutter        --butter   brand accent
+     --cream  page ground        --panel    product surfaces
+     --brown  primary ink        --line     hairline rules
+
+   NOTATION
+   Each block is tagged R1..R10 so it can be traced back to the defect table in
+   docs/responsive-audit.md.
+
+   DELIBERATE CHOICE — !important
+   This layer sits on top of nine independently authored pages whose rules have
+   differing specificity, so the layout-critical declarations below are marked
+   !important. If the layer is folded into the base stylesheet during the real
+   build, these can be dropped and the rules merged in source order.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   R1 · Gutters — deterministic at every width
+   The pages set --gut inconsistently; pin it per breakpoint instead.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1150px) {
+  :root { --gut: 32px; }
+}
+@media (max-width: 640px) {
+  :root { --gut: 20px; }
+}
+
+/* --------------------------------------------------------------------------
+   R2 · Navigation — below 900px the desktop link row is replaced by a real
+   disclosure menu: `.nav-toggle` plus the `#mobile-nav` drawer, wired in
+   src/scripts/motion.js (aria-expanded, Escape closes and returns focus, focus
+   moves into the drawer, closes on link click and on crossing the breakpoint).
+
+   R19 supersedes the interim scrollable pill row from the first audit. That
+   row is kept only as a no-JS fallback, keyed on `html.has-motion` — a class
+   the script sets. No script, working nav.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .nav {
+    height: auto !important;
+    min-height: 64px;
+    padding: 10px var(--gut) !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .brand { order: 1; }
+
+  .navcta {
+    order: 2;
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .nav-toggle {
+    order: 3;
+    display: inline-flex;
+  }
+
+  /* The desktop row and its hover panels are unreachable by touch. */
+  .navlinks { display: none !important; }
+  .navlinks .panel { display: none !important; }
+  .navlinks .chev { display: none; }
+
+  /* No-JS fallback: the old scrollable row, if the script never ran. */
+  html:not(.has-motion) .navlinks {
+    display: flex !important;
+    order: 4;
+    width: 100%;
+    margin: 0 !important;
+    gap: 6px;
+    padding: 2px 0 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  html:not(.has-motion) .navlinks::-webkit-scrollbar { display: none; }
+
+  html:not(.has-motion) .navlinks .ni { flex: 0 0 auto; }
+
+  html:not(.has-motion) .navlinks .ni > a,
+  html:not(.has-motion) .navlinks .ni > button {
+    padding: 7px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+    border: 1px solid color-mix(in srgb, var(--brown, #282116) 16%, transparent);
+    border-radius: 999px;
+    background: var(--panel, #fff);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R19 · The disclosure menu itself. Base styles are desktop-inert: the toggle
+   is display:none and the drawer is display:none until `hidden` is removed
+   inside the mobile query, so neither can appear on a wide screen.
+   -------------------------------------------------------------------------- */
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--brown, #282116) 18%, transparent);
+  border-radius: 999px;
+  background: var(--panel, #fff);
+  color: var(--brown, #282116);
+}
+
+.nav-toggle:hover {
+  border-color: color-mix(in srgb, var(--brown, #282116) 34%, transparent);
+}
+
+.nt-bar {
+  display: block;
+  width: 16px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.nav-toggle[aria-expanded="true"] .nt-bar:nth-child(1) {
+  transform: translateY(3.3px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nt-bar:nth-child(2) {
+  transform: translateY(-3.3px) rotate(-45deg);
+}
+
+.mnav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  padding: var(--sp-5) var(--gut) var(--sp-6);
+  background: var(--cream, #FFFDF5);
+  border-bottom: 1px solid var(--line, #E6DCC6);
+  box-shadow: 0 24px 40px -28px rgba(40, 33, 22, 0.4);
+  overscroll-behavior: contain;
+}
+
+.mnav-in {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.mgrp h2 {
+  margin-bottom: 2px;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--faint, #655A48);
+}
+
+.mgrp a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line, #E6DCC6);
+}
+
+.mgrp a:active {
+  color: var(--bd, #DCA82F);
+}
+
+.mcta {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--sp-2);
+}
+
+.mcta .btn {
+  width: 100%;
+  justify-content: center;
+  height: 48px;
+}
+
+@media (max-width: 900px) {
+  /* Restated after the base `display: none` above: same specificity, so the
+     later rule would otherwise win and leave the toggle invisible. */
+  .nav-toggle { display: inline-flex; }
+  .mnav:not([hidden]) { display: block; }
+  /* The drawer covers the page; the page behind it must not scroll. */
+  body.nav-open { overflow: hidden; }
+}
+
+/* --------------------------------------------------------------------------
+   R3 · Section headers — the two-column heading/description grid kept its
+   fixed 320–340px second column on phones, which pushed the description
+   off-screen (measured: document 462px wide inside a 390px viewport).
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .sh,
+  .phero,
+  .phead,
+  .head,
+  .faq,
+  .eng,
+  .os,
+  .dev,
+  .res-grid,
+  .research-grid,
+  .modules {
+    grid-template-columns: 1fr !important;
+    align-items: start !important;
+    gap: 18px !important;
+  }
+
+  .desc {
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R4 · Application shell — the 206px sidebar must not survive on a phone;
+   the plate becomes a single column with its chrome intact.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr !important; }
+  .side { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   R5 · The butter object — absolute at 352px on desktop, it used to sit on
+   top of copy once the hero stacked. At tablet and below it becomes a
+   contained block above the plate instead of an overlay.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .cube {
+    position: relative !important;
+    inset: auto !important;
+    order: -1;
+    align-self: flex-start;
+    width: 176px !important;
+    margin: 10px 0 -6px !important;
+  }
+  .cube img { width: 100%; height: auto; }
+}
+
+/* --------------------------------------------------------------------------
+   R6 · Phone: calls to action and brand lockup
+   Both nav CTAs at full size measured 310px, overflowing a 390px viewport on
+   Product, Monitoring and Execution. Book a demo is the primary CTA, so the
+   secondary collapses into the menu/footer rather than shrinking both.
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .navcta .btn-ghost,
+  .navcta .btn-secondary {
+    display: none !important;
+  }
+
+  .navcta .btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .brand span { font-size: 19px; }
+  .brand svg { width: 23px; height: 23px; }
+}
+
+/* --------------------------------------------------------------------------
+   R7 · Tables — product plates keep their column count, so a 543px six-column
+   table was forced into a 333px card. Tables now scroll inside their own
+   container: the page never overflows and no column is deleted.
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .plate,
+  .card,
+  .demoplate,
+  .opps,
+  .own,
+  .engtbl,
+  .review,
+  .exelist,
+  .ltbl,
+  .mtx,
+  .evpanel,
+  .outputs,
+  .cmp,
+  .tablewrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Keep the table's own layout while it scrolls. */
+  .tbl,
+  .mini-tbl {
+    min-width: 520px;
+  }
+
+  /* The comparison table already had a scroll container; keep its floor. */
+  .cmp table { min-width: 540px; }
+}
+
+/* --------------------------------------------------------------------------
+   R8 · Dashboard chrome — the plate shelf held a fixed 82px height with
+   unwrappable controls that spilled ~90px past the viewport.
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .shelf {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 12px !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .shelf .seg:nth-of-type(2) { display: none; }
+
+  .atabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .atabs::-webkit-scrollbar { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   R9 · Grids — multi-column compositions that must stack on a phone.
+   Two-up is kept for short items (steps, definitions, metrics); everything
+   that carries a paragraph goes single column.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1150px) {
+  .modules { grid-template-columns: 1fr !important; }
+
+  .modrail {
+    flex-direction: row !important;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .modrail::-webkit-scrollbar { display: none; }
+  .modbtn { min-width: 232px; }
+}
+
+@media (max-width: 900px) {
+  .flow { grid-template-columns: 1fr 1fr !important; }
+  .three { grid-template-columns: 1fr !important; }
+  .three article + article {
+    border-left: 0 !important;
+    border-top: 1px solid color-mix(in srgb, var(--brown, #282116) 12%, transparent);
+    margin-top: 14px;
+    padding-left: 0 !important;
+  }
+
+  .defs,
+  .fdef { grid-template-columns: 1fr 1fr !important; }
+
+  .rail6,
+  .steps6 { grid-template-columns: repeat(3, 1fr) !important; }
+
+  .fgrid { grid-template-columns: 1fr 1fr !important; }
+
+  .own .oh,
+  .own .or { grid-template-columns: 1.4fr 1fr 1fr !important; }
+
+  .mon-grid,
+  .mon-grid3,
+  .agrid,
+  .exe { grid-template-columns: 1fr !important; }
+
+  .repo-b,
+  .repob { grid-template-columns: 1fr !important; }
+
+  .life,
+  .exerow { grid-template-columns: 1fr !important; }
+  .exerow .st { justify-self: start !important; }
+
+  /* Fixed-width blocks that carried a 376–416px floor. */
+  .acting,
+  .al,
+  .ev,
+  .meta,
+  .go,
+  .ohead,
+  .ltbl,
+  .lh,
+  .evpanel { width: auto !important; min-width: 0 !important; max-width: 100% !important; }
+
+  .acting { flex-direction: column !important; }
+  .acting > *,
+  .al > * { min-width: 0 !important; }
+}
+
+@media (max-width: 640px) {
+  .flow { grid-template-columns: 1fr !important; }
+  .defs,
+  .fdef { grid-template-columns: 1fr !important; }
+  .rail6,
+  .steps6 { grid-template-columns: 1fr 1fr !important; }
+  .fgrid { grid-template-columns: 1fr !important; gap: 26px !important; }
+  .mrow { grid-template-columns: 1fr 1fr !important; }
+  .mcell { border-right: 0 !important; }
+}
+
+/* --------------------------------------------------------------------------
+   R13 · Grid children must be allowed to shrink
+   Grid and flex items default to min-width:auto, so a child's min-content
+   width (long monospaced JSON lines, a nowrap table cell) inflates the track
+   past the container. Measured on the homepage developer section: the single
+   track computed to 437px inside a 335px column, so the code pane was pushed
+   outside the viewport and then clipped by the overflow guard — content lost,
+   not scrolled. min-width:0 lets the track shrink and hands the overflow to
+   the element's own scroll container.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .sh > *,
+  .phero > *,
+  .phead > *,
+  .head > *,
+  .dev > *,
+  .os > *,
+  .eng > *,
+  .res-grid > *,
+  .research-grid > *,
+  .modules > *,
+  .mon-grid > *,
+  .mon-grid3 > *,
+  .agrid > *,
+  .exe > *,
+  .flow > *,
+  .three > *,
+  .defs > *,
+  .fdef > *,
+  .fgrid > *,
+  .own > *,
+  .app > *,
+  .acting > *,
+  .al > * {
+    min-width: 0;
+  }
+
+  .devpanel,
+  .devnotes,
+  .codepane,
+  .prewrap,
+  .readme {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R10 · Reveal safety — sections start at opacity:0 and depend on
+   IntersectionObserver (or a 2.6s timer) to become visible. On a fast scroll
+   or a slow device whole sections can stay blank. Below 900px the animation
+   is dropped entirely: content is always visible, and no marketing page
+   should gate its body copy behind decorative motion.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .rv,
+  .rv.in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R14 · Hard-coded pixel grid tracks
+   Two product plates declared a fixed single track instead of a fluid one, so
+   the column itself was wider than its container regardless of min-width:
+
+     .slabbody  → grid-template-columns: 520px  inside a 339px slab
+     .devbody   → grid-template-columns: 439px  inside a 335px devbody
+
+   The parent clipped them (overflow: hidden), so the right-hand columns were
+   invisible rather than scrollable. Fluid tracks plus a scrollable inner
+   wrapper fix the cause. Any new page should use minmax(0, 1fr), never a px
+   track, for content that can exceed the viewport.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .slabbody,
+  .devbody {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ptab {
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Stage navigators are a single flex row of buttons: scroll, don't shrink. */
+  .stagenav {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .stagenav::-webkit-scrollbar { display: none; }
+  .stagebtn { flex: 0 0 auto; }
+}
+
+/* --------------------------------------------------------------------------
+   R11 · Reduced motion — respect the OS preference at any width.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R12 · Overflow guard
+   A last line of defence, not a fix: every known cause is corrected above.
+   It stops one missed element from making the whole page pan sideways.
+   -------------------------------------------------------------------------- */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   R15 · Product page compositions
+   Tighter hero, connected loop, alternating module rows and the closing band.
+   The alternating row must also give up its swap below tablet, or the text
+   lands after the screenshot and the reading order inverts.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1150px) {
+  .modrow { gap: 36px; }
+}
+
+@media (max-width: 900px) {
+  .phero {
+    padding: 48px 0 44px;
+  }
+  .phero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+  }
+  .pcube {
+    justify-self: start;
+    order: -1;
+    width: 180px;
+  }
+
+  .loop { grid-template-columns: 1fr 1fr !important; }
+  .loop-step { border-right: 0; padding-right: 0; }
+  .loop-step:nth-child(-n + 2) { padding-bottom: 18px; }
+
+  .modrow {
+    grid-template-columns: 1fr !important;
+    gap: 26px !important;
+    padding: 44px 0;
+  }
+  .modrow:nth-child(even) .txt { order: 0; }
+
+  .objgrid { grid-template-columns: 1fr 1fr !important; }
+  .objgrid > div + div { border-left: 0; padding-left: 0; }
+  .objgrid > div:nth-child(n + 3) {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(40, 33, 22, 0.1);
+  }
+
+  .keep { grid-template-columns: 1fr 1fr !important; }
+  .keep a + a { border-left: 0; padding-left: 0; }
+
+  .ctaband .in { display: block; }
+  .ctaband .cta-row { margin-top: 22px; }
+}
+
+/* --------------------------------------------------------------------------
+   R17 · Module page layouts
+   The tracked-inputs list pairs prose with a real interface fragment; at tablet
+   that pair stacks, and the six readings go two-up then one-up so no reading
+   gets squeezed into a column too narrow to read a number in.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .track-item {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 18px 0 20px;
+  }
+  .tv { min-width: 0; }
+
+  .readings { grid-template-columns: 1fr 1fr !important; }
+  .reading { padding-right: 18px !important; }
+  .reading:nth-child(3n + 2),
+  .reading:nth-child(3n + 3) {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+  .reading:nth-child(2n) {
+    padding-left: 18px !important;
+    border-left: 1px solid rgba(40, 33, 22, 0.1) !important;
+  }
+
+  .interfaces { grid-template-columns: 1fr !important; gap: 0 !important; }
+  .interface { padding: 14px 0; border-top: 1px solid rgba(40, 33, 22, 0.12); }
+}
+
+@media (max-width: 640px) {
+  .readings { grid-template-columns: 1fr !important; }
+  .reading:nth-child(2n) {
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   R18 · Research, Optimization and Execution blocks
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr !important; }
+
+  .crawl-row { grid-template-columns: 1fr 132px; }
+  .crawl-row .fix { display: none; }
+
+  .kinds { grid-template-columns: 1fr !important; gap: 0 !important; }
+
+  .pmodel { grid-template-columns: 1fr 1fr !important; }
+  .pmodel > div + div { border-left: 0; padding-left: 0; }
+  .pmodel > div:nth-child(2n) {
+    padding-left: 18px;
+    border-left: 1px solid rgba(40, 33, 22, 0.09);
+  }
+
+  .lifecycle { grid-template-columns: 1fr 1fr 1fr !important; }
+  .life { border-right: 0; padding-right: 0; }
+  .life:nth-child(n + 4) { margin-top: 16px; }
+
+  .paths { grid-template-columns: 1fr !important; gap: 12px; }
+}
+
+@media (max-width: 640px) {
+  .pmodel { grid-template-columns: 1fr !important; }
+  .pmodel > div:nth-child(2n) { padding-left: 0; border-left: 0; }
+
+  .lifecycle { grid-template-columns: 1fr 1fr !important; }
+  .crawl-row { grid-template-columns: 1fr auto; }
+}
+
+/* --------------------------------------------------------------------------
+   R16 · Pricing page layouts
+   The cost ledger is a three-column grid (name / amount / explanation) and the
+   scope block is two columns; neither collapsed, so the explanation column was
+   pushed outside a 390px viewport. The comparison table is allowed to scroll
+   (R7) instead of collapsing, because its columns are what make it a table.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .ledger-row {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    padding: 16px 0;
+  }
+  .ledger-row .amt { justify-self: start; }
+
+  .scope { grid-template-columns: 1fr !important; gap: 26px !important; }
+  .parity { grid-template-columns: 1fr !important; }
+
+  .cmp th,
+  .cmp td { padding: 11px 12px; }
+}
+
+@media (max-width: 640px) {
+  .steps { grid-template-columns: 1fr !important; }
+  .cmp tbody th { width: 34%; }
+  .ribbon { height: 190px; }
+}
+
+@media (max-width: 640px) {
+  .loop { grid-template-columns: 1fr !important; }
+  .loop-step { padding-bottom: 16px; }
+  .objgrid { grid-template-columns: 1fr !important; }
+  .keep { grid-template-columns: 1fr !important; }
+  .keep a { padding-right: 0; }
+  .keep a + a {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(40, 33, 22, 0.1);
+  }
+}

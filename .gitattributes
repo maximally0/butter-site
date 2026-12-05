@@ -1,0 +1,13 @@
+# Normalise line endings in the repository so a Windows checkout and a Linux CI
+# run produce identical files. Without this, Git's autocrlf rewrites every CSS
+# and HTML file on clone and the first diff is unreadable.
+* text=auto eol=lf
+
+# Binary assets must never be touched.
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.jpeg binary
+
+# Keep the lockfile out of language stats and merge noise.
+package-lock.json -diff linguist-generated

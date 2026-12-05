@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# local env
+.env
+.env.*
+!.env.example
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+
+# local tooling state — Kombai plans, canvas and scratch files are not source
+.kombai/
+
+# deployment and test artefacts
+.netlify/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo

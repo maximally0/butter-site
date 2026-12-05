@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Butter — social card source</title>
+    <meta name="description" content="Source artwork for the 1200x630 Open Graph card. Not a page; excluded from the sitemap and not indexed." />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      /*
+        Rendered once at exactly 1200x630 and saved to
+        public/images/og-card.png. Everything is inline and self-contained so the
+        card can be re-shot without the site's stylesheets.
+      */
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("/fonts/bricolage-grotesque-700.woff2") format("woff2");
+        font-weight: 700;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        src: url("/fonts/schibsted-grotesk-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: block;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #fffdf5;
+        color: #282116;
+        font-family: "Schibsted Grotesk", system-ui, sans-serif;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 0 0 72px;
+        overflow: hidden;
+      }
+
+      /* Warm wash behind the render, so the card has a light source. */
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0 -120px 0 0;
+        background: radial-gradient(760px 520px at 86% 44%, #fdf1c9 0%, rgba(253, 241, 201, 0) 68%);
+      }
+
+      .brand {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand span {
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+      }
+
+      h1 {
+        position: relative;
+        margin-top: 52px;
+        max-width: 620px;
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        font-size: 96px;
+        line-height: 0.94;
+        letter-spacing: -0.045em;
+        font-weight: 700;
+      }
+
+      p {
+        position: relative;
+        margin-top: 26px;
+        max-width: 520px;
+        font-size: 25px;
+        line-height: 1.38;
+        color: #6b5f4b;
+      }
+
+      .rule {
+        position: relative;
+        width: 88px;
+        height: 5px;
+        margin-top: 34px;
+        background: #dca82f;
+        border-radius: 3px;
+      }
+
+      .foot {
+        position: absolute;
+        left: 72px;
+        bottom: 58px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 21px;
+        color: #7a6c58;
+      }
+
+      .foot b {
+        color: #282116;
+        font-weight: 500;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #dca82f;
+      }
+
+      /*
+        The render bleeds off the right edge; the card crops, it does not scale.
+        It was shot on a white studio ground that sits a shade cooler than the
+        card's cream, which showed as a visible rectangle. `multiply` drops the
+        white to nothing and leaves the butter intact, so the object reads as
+        sitting on the page rather than pasted onto it.
+      */
+      .cube {
+        position: absolute;
+        right: -46px;
+        top: 118px;
+        width: 560px;
+        height: 560px;
+        object-fit: cover;
+        mix-blend-mode: multiply;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3.2 27 9.4 16 15.6 5 9.4Z" fill="#F5D66D"></path>
+          <path d="M5 9.4 16 15.6V28.4L5 22.2Z" fill="#DCA82F"></path>
+          <path d="M27 9.4 16 15.6V28.4L27 22.2Z" fill="#C0882B"></path>
+        </svg>
+        <span>Butter</span>
+      </div>
+
+      <h1>Get discovered.</h1>
+      <p>See how AI answer engines see your brand — and what to change.</p>
+      <div class="rule"></div>
+
+      <img class="cube" src="/images/butter-cube-melted.jpg" alt="" />
+
+      <div class="foot">
+        <span class="dot"></span>
+        <b>Open source</b>
+        <span>AI discovery and visibility</span>
+      </div>
+    </div>
+  </body>
+</html>

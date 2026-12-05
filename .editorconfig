@@ -1,0 +1,21 @@
+# Keeps editors from fighting each other across a hand-written codebase.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# HTML is indented two spaces per level, matching the existing pages.
+[*.html]
+indent_size = 2
+
+[*.{css,js,mjs,json,yml,yaml,md,toml}]
+indent_size = 2
+
+[*.md]
+# Markdown uses trailing spaces for hard line breaks.
+trim_trailing_whitespace = false

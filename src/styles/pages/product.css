@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Product page compositions
+   --------------------------------------------------------------------------
+   Shared by the product overview and the four module pages. A product page is
+   not the homepage with different headings: it carries a tighter hero, one
+   explanatory diagram, one deep demonstration and its own FAQ.
+   ========================================================================== */
+
+/* ==========================================================================
+   Page hero — tighter than the homepage, with one object
+   ========================================================================== */
+
+/* The band carries vertical padding; .phero-grid sits inside .wrap so the page
+   gutters and max-width stay identical to every other section. */
+.phero {
+  position: relative;
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--line);
+}
+
+.phero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+/* Pages whose hero has no object: one column, and a wider measure so the
+   headline doesn't wrap around an empty half of the grid. */
+.phero-single {
+  grid-template-columns: 1fr;
+}
+
+.phero-single h1 {
+  max-width: 820px;
+}
+
+.phero-single .lede {
+  max-width: 620px;
+}
+
+.phero h1 {
+  max-width: 660px;
+  font-size: clamp(38px, 4.6vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+}
+
+.phero .lede {
+  margin-top: 18px;
+  max-width: 520px;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: #4E4433;
+}
+
+.phero-actions {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.phero-facts {
+  display: flex;
+  gap: var(--sp-5);
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: var(--sp-4);
+  border-top: 1px solid rgba(40, 33, 22, 0.14);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--soft);
+}
+
+.pcube {
+  justify-self: end;
+  width: 230px;
+  mix-blend-mode: multiply;
+}
+
+.pcube img {
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   The loop — four modules as one connected chain of objects
+   ========================================================================== */
+
+.loop {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--sp-7);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.loop-step {
+  position: relative;
+  padding: 18px 26px 0 0;
+  border-right: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.loop-step:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.loop-step .no {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  color: #B0A48C;
+}
+
+.loop-step h3 {
+  margin-top: 7px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.loop-step p {
+  margin-top: 5px;
+  max-width: 230px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* Each stage states the object it consumes and the one it produces. */
+.io {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.io .in,
+.io .out {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.io .k {
+  width: 26px;
+  flex: none;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.io .out .k {
+  color: #8A6A18;
+}
+
+.io .out v {
+  color: #4E4433;
+}
+
+.io .out span {
+  color: #4E4433;
+}
+
+/* ==========================================================================
+   Alternating module rows — text beside a distinct product crop
+   ========================================================================== */
+
+.modrow {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  gap: 52px;
+  align-items: center;
+  padding: var(--sp-7) 0;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.12);
+}
+
+.modrow:last-child {
+  border-bottom: 0;
+}
+
+.modrow:nth-child(even) .txt {
+  order: 2;
+}
+
+.modrow .no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  color: #B0A48C;
+}
+
+.modrow h3 {
+  margin-top: var(--sp-2);
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.modrow .promise {
+  margin-top: var(--sp-3);
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4E4433;
+}
+
+.modrow ul {
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 400px;
+}
+
+.modrow li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--soft);
+}
+
+.modrow li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bd);
+}
+
+.modrow .more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sp-4);
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.3);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modrow .more:hover {
+  border-color: var(--brown);
+}
+
+/* ==========================================================================
+   Recorded objects — what the platform stores
+   ========================================================================== */
+
+.objgrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: var(--sp-6);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.objgrid > div {
+  padding: 15px 20px 0 0;
+}
+
+.objgrid > div + div {
+  padding-left: 20px;
+  border-left: 1px solid rgba(40, 33, 22, 0.09);
+}
+
+.objgrid h3 {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.objgrid p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ==========================================================================
+   Keep reading — cross links between product pages
+   ========================================================================== */
+
+.keep {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.keep a {
+  padding: 18px 22px 0 0;
+}
+
+.keep a + a {
+  padding-left: 22px;
+  border-left: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.keep .cat {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.keep h3 {
+  margin-top: 6px;
+  font-family: var(--ui);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.keep p {
+  margin-top: var(--sp-1);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.keep a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Closing call to action band
+   ========================================================================== */
+
+.ctaband {
+  padding: var(--sp-7) 0;
+  background: var(--bw);
+}
+
+.ctaband .in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.ctaband h2 {
+  max-width: 560px;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.04;
+  letter-spacing: -0.034em;
+}
+
+.ctaband p {
+  margin-top: var(--sp-2);
+  max-width: 460px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #5B4718;
+}
+
+.ctaband .cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}

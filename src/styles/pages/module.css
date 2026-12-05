@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Module pages — Monitoring, Research, Optimization, Execution
+   --------------------------------------------------------------------------
+   Shared by the four product-module pages. Builds on the product-page
+   primitives (.phero, .phero-grid, .ctaband, .keep) and the product-UI
+   vocabulary (.plate, .app, .tbl, .chip, .defs).
+
+   A module page is not the homepage with new headings. Each has one job:
+     Monitoring   — what is tracked, and what each reading means
+     Research     — what a run reads, and what it produces
+     Optimization — how findings become a ranked plan
+     Execution    — how a change leaves the building
+   ========================================================================== */
+
+/* ==========================================================================
+   What you track — a numbered inventory, each with a different visual
+   ========================================================================== */
+
+.track {
+  margin-top: var(--sp-7);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.track-item {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 64px;
+  align-items: start;
+  padding: 22px 0 24px;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.12);
+}
+
+.track-item .no {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.7px;
+  color: #B0A48C;
+}
+
+.track-item h3 {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+
+.track-item p {
+  margin-top: 6px;
+  max-width: 430px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* The right-hand visual: a small, real piece of interface, not an icon. */
+.tv {
+  padding: 13px 14px;
+  background: #fff;
+  border: 1px solid rgba(40, 33, 22, 0.1);
+  border-radius: var(--r-md);
+}
+
+.tv .tv-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Editable prompt rows */
+.prow {
+  display: grid;
+  grid-template-columns: 14px 1fr 14px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid rgba(40, 33, 22, 0.1);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+  color: #3C3426;
+}
+
+.prow + .prow {
+  margin-top: 6px;
+}
+
+.prow i {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.prow .tag {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Engine chips with honest states */
+.engchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.engchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid rgba(40, 33, 22, 0.12);
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  color: #3C3426;
+}
+
+.engchip.is-off {
+  border-style: dashed;
+  color: #9A8D77;
+}
+
+/* Competitor mini-trend */
+.sparkline {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mini-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  font-size: 10px;
+  color: var(--soft);
+}
+
+.mini-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mini-legend i {
+  display: block;
+  width: 10px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Readings — a typographic grid, not six cards
+   ========================================================================== */
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--sp-6);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.reading {
+  padding: 16px 26px 20px 0;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.reading:nth-child(3n + 2),
+.reading:nth-child(3n + 3) {
+  padding-left: 26px;
+  border-left: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.reading .v {
+  font-family: var(--disp);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.reading .v small {
+  font-family: var(--ui);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--soft);
+}
+
+.reading h3 {
+  margin-top: 5px;
+  font-family: var(--ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.reading p {
+  margin-top: 3px;
+  max-width: 240px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ==========================================================================
+   Research — the crawl checklist
+   ========================================================================== */
+
+.crawl {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(40, 33, 22, 0.1);
+  border-radius: var(--r-md);
+}
+
+.crawl-row {
+  display: grid;
+  grid-template-columns: 1fr 150px 54px;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.06);
+  font-size: 12px;
+}
+
+.crawl-row:last-child {
+  border-bottom: 0;
+}
+
+.crawl-row .nm {
+  font-weight: 500;
+  color: #3C3426;
+}
+
+.crawl-row .st {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--soft);
+}
+
+.crawl-row .fix {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-align: right;
+  color: #6A4E10;
+}
+
+/* ==========================================================================
+   Optimization — kinds of work and the priority model
+   ========================================================================== */
+
+.kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 56px;
+  margin-top: var(--sp-6);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.kind {
+  padding: 14px 0 15px;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.kind h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.kind p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.kind .ex {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.pmodel {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--sp-6);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.pmodel > div {
+  padding: 14px 20px 18px 0;
+}
+
+.pmodel > div + div {
+  padding-left: 20px;
+  border-left: 1px solid rgba(40, 33, 22, 0.09);
+}
+
+.pmodel .v {
+  font-family: var(--disp);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.pmodel h3 {
+  margin-top: 4px;
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pmodel p {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* ==========================================================================
+   Execution — lifecycle rail and delivery paths
+   ========================================================================== */
+
+.lifecycle {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: var(--sp-7);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.life {
+  padding: 14px 16px 0 0;
+  border-right: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.life:last-child {
+  border-right: 0;
+}
+
+.life .no {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #B0A48C;
+}
+
+.life h3 {
+  margin-top: 6px;
+  font-family: var(--ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.life .obj {
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+/* Three delivery paths, deliberately unequal: the pull request is the one
+   most teams use, so it gets the space. */
+.paths {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-top: var(--sp-6);
+}
+
+.path {
+  padding: 16px 18px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.path.is-primary {
+  background: var(--panel-cool);
+}
+
+.path h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.path h3 i {
+  font-size: 15px;
+  color: #8A7D66;
+}
+
+.path p {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.path .meta {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ==========================================================================
+   Getting the data out — three interfaces, one line each
+   ========================================================================== */
+
+.interfaces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: var(--sp-6);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.interface {
+  padding-top: var(--sp-4);
+}
+
+.interface h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.interface h3 i {
+  font-size: 15px;
+  color: #8A7D66;
+}
+
+.interface p {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+.interface .meta {
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* A wide evidence column beside a narrower rail. Named for what it is rather
+   than reused from a section, so the module pages stay readable. */
+.split {
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-top: var(--sp-6);
+}

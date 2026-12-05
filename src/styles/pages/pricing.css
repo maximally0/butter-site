@@ -1,0 +1,289 @@
+/* ==========================================================================
+   Pricing page
+   --------------------------------------------------------------------------
+   Builds on the product-page primitives (.phero, .ctaband) and adds the
+   commercial furniture. Deliberately NOT SaaS pricing tiers: the software has
+   no per-seat price, so the page compares two ways to run it and states who
+   pays for what.
+   ========================================================================== */
+
+/* ---- Two ways to run it --------------------------------------------- */
+
+.cmp {
+  margin-top: var(--sp-6);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--sh-md);
+}
+
+.cmp table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cmp th,
+.cmp td {
+  padding: 13px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.07);
+}
+
+.cmp thead th {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.13);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--faint);
+  background: var(--panel-cool);
+}
+
+.cmp thead th .head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--brown);
+}
+
+.cmp thead th .sub {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* The self-hosted column is the default path, so it gets the tint. */
+.cmp .self {
+  background: #FEFBF0;
+}
+
+.cmp thead th.self {
+  background: var(--bw);
+}
+
+.cmp tbody th {
+  width: 24%;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.cmp tbody td {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4E4433;
+}
+
+.cmp tbody td strong {
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.cmp tfoot td {
+  padding: 12px 18px;
+  border-bottom: 0;
+  background: var(--panel-cool);
+  font-size: 11.5px;
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmp tfoot td i {
+  color: var(--faint);
+}
+
+/* ---- What it costs --------------------------------------------------- */
+
+.ledger {
+  margin-top: var(--sp-6);
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 1.1fr 150px 1.6fr;
+  gap: var(--sp-6);
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.12);
+}
+
+.ledger-row h3 {
+  font-family: var(--disp);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+}
+
+.ledger-row .amt {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #6A4E10;
+  background: var(--bw);
+  border-radius: var(--r-xs);
+  padding: 3px 7px;
+  justify-self: start;
+}
+
+.ledger-row p {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--soft);
+}
+
+/* ---- Implementation scope ------------------------------------------- */
+
+.scope {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 44px;
+  align-items: start;
+  margin-top: var(--sp-6);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  border-top: 1px solid rgba(40, 33, 22, 0.16);
+}
+
+.steps > div {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.1);
+}
+
+.steps .no {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #B0A48C;
+  padding-top: 2px;
+}
+
+.steps h4 {
+  font-family: var(--ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.steps p {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.scopecard {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: var(--sh-md);
+}
+
+.scopecard h3 {
+  font-family: var(--disp);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+
+.scopecard p {
+  margin-top: var(--sp-2);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.scopecard ul {
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scopecard li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: 7px 0;
+  border-top: 1px solid rgba(40, 33, 22, 0.08);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4E4433;
+}
+
+.scopecard li i {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--bd);
+}
+
+.scopecard .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--sp-4);
+}
+
+/* ---- What you get either way ---------------------------------------- */
+
+.parity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 56px;
+  margin-top: var(--sp-6);
+}
+
+.parity > div {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(40, 33, 22, 0.12);
+  align-items: start;
+}
+
+.parity i {
+  margin-top: 3px;
+  font-size: 15px;
+  color: var(--bd);
+}
+
+.parity h4 {
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.parity p {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft);
+}

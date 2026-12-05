@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Execution — from finding to merged change | Butter</title>
+    <meta
+      name="description"
+      content="Every finding becomes an action with a category, an evidence trail and a next step. Butter drafts it, opens a pull request for review, and measures the answers again after it ships."
+    />
+    <!-- include: head-assets.html -->
+    <link rel="stylesheet" href="/src/styles/pages/product.css" />
+    <link rel="stylesheet" href="/src/styles/pages/module.css" />
+    <link rel="stylesheet" href="/src/styles/responsive.css" />
+  </head>
+
+  <body>
+    <!-- include: header.html -->
+
+    <main id="main">
+      <section class="phero">
+        <div class="wrap phero-grid phero-single">
+          <div>
+            <h1>From finding to merged change.</h1>
+            <p class="lede">
+              Research shouldn't end with another report sitting in a dashboard. Butter turns an
+              opportunity into a draft, opens it for review, and counts the answers again once it ships.
+            </p>
+            <div class="phero-actions">
+              <a class="btn btn-primary" href="/pricing">Book a demo <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="btn btn-ghost" href="https://github.com/"><i class="ri-github-fill" aria-hidden="true"></i> View GitHub</a>
+            </div>
+            <div class="phero-facts">
+              <span>9 open</span>
+              <span>2 awaiting review</span>
+              <span>3 measuring</span>
+              <span>4 merged</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lifecycle -->
+      <section class="band">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Every action keeps its history.</h2>
+            <div class="desc">
+              <p>
+                Six stages, and each one leaves a record behind. You can always see which answer caused a
+                change, who approved it, and what the engines said afterwards.
+              </p>
+            </div>
+          </div>
+
+          <div class="lifecycle">
+            <div class="life"><div class="no">01</div><h3>Finding</h3><div class="obj">5 answers<br />4 cited sources</div></div>
+            <div class="life"><div class="no">02</div><h3>Action</h3><div class="obj">ACT-8f21<br />New page</div></div>
+            <div class="life"><div class="no">03</div><h3>Draft</h3><div class="obj">payout-splits.mdx<br />+143 −1</div></div>
+            <div class="life"><div class="no">04</div><h3>Review</h3><div class="obj">PR #224<br />Changes requested</div></div>
+            <div class="life"><div class="no">05</div><h3>Delivery</h3><div class="obj">Merged<br />Oct 29</div></div>
+            <div class="life"><div class="no">06</div><h3>Measurement</h3><div class="obj">+6.2 pts<br />7-day window</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Delivery paths -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="sh">
+            <h2>How work ships.</h2>
+            <div class="desc">
+              <p>
+                Three ways out, depending on what your team already uses. All three carry the same
+                evidence, and none of them publish on their own.
+              </p>
+            </div>
+          </div>
+
+          <div class="paths">
+            <div class="path is-primary">
+              <h3><i class="ri-git-pull-request-line" aria-hidden="true"></i> Pull request</h3>
+              <p>
+                Butter opens a branch in your repository with the change and the sources attached. Your team
+                reviews it the way it reviews any other code.
+              </p>
+              <div class="diff" style="margin-top: 12px">
+                <div class="ctx">butter/payouts-comparison → main</div>
+                <div class="ad">+ ## Splitting payouts between sellers</div>
+                <div class="ad">+ Three split modes cover most marketplaces…</div>
+                <div class="ctx">1 file changed · +143 −1</div>
+              </div>
+              <div class="meta">Review required · Butter never merges</div>
+            </div>
+
+            <div class="path">
+              <h3><i class="ri-file-text-line" aria-hidden="true"></i> Markdown file</h3>
+              <p>A complete draft you can publish on any stack, with front matter and sources inline.</p>
+              <div class="meta">Download · publish yourself</div>
+            </div>
+
+            <div class="path">
+              <h3><i class="ri-clipboard-line" aria-hidden="true"></i> Copy prompt</h3>
+              <p>The same instruction, ready for the coding agent or writing tool you already use.</p>
+              <div class="meta">Portable · same evidence</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action plan -->
+      <section class="band">
+        <div class="wrap">
+          <div class="sh">
+            <h2>The action plan.</h2>
+            <div class="desc">
+              <p>
+                The queue on the left is the plan. The window on the right is one action opened up:
+                the evidence it came from, the change itself, and how it's measured after delivery.
+              </p>
+            </div>
+          </div>
+
+          <div class="exe" data-tabs>
+            <div class="exelist">
+              <div class="exefilter">
+                <span class="f is-active">All 9</span>
+                <span class="f">New page 3</span>
+                <span class="f">Page edit 2</span>
+                <span class="f">Technical 2</span>
+                <span class="f">Outreach 1</span>
+              </div>
+              <div class="exerow is-selected">
+                <div><div class="t">Payout splits: new comparison page</div><div class="m"><span class="chip">New page</span><span class="chip chip-out">Awaiting review</span></div></div>
+                <div class="st"><span class="sdot sdot-warn"></span> PR #224</div>
+              </div>
+              <div class="exerow">
+                <div><div class="t">Pricing: state the API rates</div><div class="m"><span class="chip">Page edit</span><span class="chip chip-out">Draft</span></div></div>
+                <div class="st"><span class="sdot sdot-ok"></span> Ready</div>
+              </div>
+              <div class="exerow">
+                <div><div class="t">Unblock GPTBot in robots.txt</div><div class="m"><span class="chip">Technical</span><span class="chip chip-out">Merged</span></div></div>
+                <div class="st"><span class="sdot sdot-ok"></span> Measuring</div>
+              </div>
+              <div class="exerow">
+                <div><div class="t">Pitch the G2 payouts roundup</div><div class="m"><span class="chip">Outreach</span><span class="chip chip-out">Draft</span></div></div>
+                <div class="st" style="color: #9A8D77">Copy pitch</div>
+              </div>
+              <div class="exerow">
+                <div><div class="t">Answer the r/saas payouts thread</div><div class="m"><span class="chip">Community</span><span class="chip chip-out">Ready</span></div></div>
+                <div class="st" style="color: #9A8D77">Copy reply</div>
+              </div>
+              <div class="exerow">
+                <div><div class="t">Settlement timing: worked example</div><div class="m"><span class="chip">Page edit</span><span class="chip chip-out">Merged</span></div></div>
+                <div class="st"><span class="sdot sdot-ok"></span> +6.2 pts</div>
+              </div>
+            </div>
+
+            <div class="review">
+              <div class="revhead">
+                <div class="rl"><b>Payout splits: new comparison page</b><span class="chip">New page</span></div>
+                <div class="revtabs" role="tablist" aria-label="Action detail">
+                  <button class="t" type="button" role="tab" aria-selected="false" data-tab="a-evidence">Evidence</button>
+                  <button class="t" type="button" role="tab" aria-selected="true" data-tab="a-changes">Changes</button>
+                  <button class="t" type="button" role="tab" aria-selected="false" data-tab="a-measure">Measurement</button>
+                </div>
+              </div>
+
+              <div class="revbody">
+                <div class="devpanel" data-panel="a-evidence">
+                  <div class="lbl" style="font-size: 9px; margin-bottom: 6px">Recorded answer · ChatGPT · Oct 28</div>
+                  <div class="crow"><span class="f">N</span><span class="u">northgate.com/docs/payouts</span><span class="n">3 answers</span></div>
+                  <div class="crow"><span class="f">G2</span><span class="u">g2.com/categories/payment-processing</span><span class="n">4 answers</span></div>
+                  <div class="crow"><span class="f">R</span><span class="u">reddit.com/r/saas/comments/payouts</span><span class="n">2 answers</span></div>
+                  <p style="margin-top: 10px; font-size: 12px; line-height: 1.6; color: #4E4433">
+                    Named in 0 of 5 answers for this prompt. The four remaining answers name one brand each.
+                  </p>
+                </div>
+
+                <div class="devpanel is-active" data-panel="a-changes">
+                  <div style="display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 9px; font-size: 11px; color: #6B5F4B">
+                    <i class="ri-git-repository-line" aria-hidden="true"></i> rubicon/site
+                    <span style="color: #9A8D77">/</span>
+                    <i class="ri-git-branch-line" aria-hidden="true"></i> butter/payouts-comparison
+                    <span style="color: #9A8D77">·</span> 1 file changed
+                  </div>
+                  <div class="diff">
+                    <div class="ctx">content/payments/payout-splits.mdx</div>
+                    <div class="rm">- Payouts are handled by the platform.</div>
+                    <div class="ad">+ ## Splitting payouts between sellers</div>
+                    <div class="ad">+</div>
+                    <div class="ad">+ Three split modes cover most marketplaces: separate</div>
+                    <div class="ad">+ charges per seller, destination charges with an</div>
+                    <div class="ad">+ application fee, and transfers from a platform balance.</div>
+                    <div class="ad">+</div>
+                    <div class="ad">+ Northgate and Ledgerly document the first two. Rubicon</div>
+                    <div class="ad">+ supports all three, with per-seller balances and</div>
+                    <div class="ad">+ scheduled transfers.</div>
+                  </div>
+                  <div class="prbar">
+                    <i class="ri-shield-check-line" aria-hidden="true"></i> Nothing publishes until a person approves it
+                    <span class="approve"><span class="b2">Request changes</span><span class="b1">Approve</span></span>
+                  </div>
+                </div>
+
+                <div class="devpanel" data-panel="a-measure">
+                  <table class="tbl">
+                    <thead><tr><th>Prompt</th><th class="th">Citations</th><th class="th">Named</th><th class="th">Position</th></tr></thead>
+                    <tbody>
+                      <tr><td class="ti">split payouts between sellers</td><td class="th num">0 → 3</td><td class="th num">0 → 2</td><td class="th num">— → 3</td></tr>
+                      <tr><td class="ti">marketplace compliance requirements</td><td class="th num">1 → 2</td><td class="th num">1 → 1</td><td class="th num">4 → 4</td></tr>
+                      <tr><td class="ti">rubicon vs northgate</td><td class="th num">2 → 3</td><td class="th num">3 → 3</td><td class="th num">2 → 1</td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top: 10px; font-size: 11.5px; color: #6B5F4B">
+                    7-day window after merge, per prompt. One row did not move — reported as it is.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Approval -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Nothing publishes on its own.</h2>
+            <div class="desc">
+              <p>
+                Butter drafts and opens. Merging, publishing and replying stay with a person — and the trail
+                of who did what is kept with the action.
+              </p>
+            </div>
+          </div>
+
+          <div class="crawl" style="margin-top: 40px; max-width: 760px">
+            <div class="crawl-row"><span class="nm">Awaiting review</span><span class="st">Opened by Butter</span><span class="fix" style="color: #9A8D77">Oct 28</span></div>
+            <div class="crawl-row"><span class="nm">Changes requested</span><span class="st">Dana K. — pricing section</span><span class="fix" style="color: #9A8D77">Oct 28</span></div>
+            <div class="crawl-row"><span class="nm">Approved</span><span class="st">Dana K.</span><span class="fix" style="color: #9A8D77">Oct 29</span></div>
+            <div class="crawl-row"><span class="nm">Merged</span><span class="st">Your team — merge stays with you</span><span class="fix" style="color: #9A8D77">Oct 29</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Measurement -->
+      <section class="band">
+        <div class="wrap">
+          <div class="sh">
+            <h2>Measured after delivery.</h2>
+            <div class="desc">
+              <p>
+                A shipped change is re-counted against the same prompts, so "did it work" is a data question
+                rather than an opinion.
+              </p>
+            </div>
+          </div>
+
+          <div class="readings">
+            <div class="reading"><div class="v num">+6.2</div><h3>Visibility points</h3><p>Change in the affected prompt set, 7 days after merge.</p></div>
+            <div class="reading"><div class="v num">3</div><h3>New citations</h3><p>Pages of yours cited that were not before.</p></div>
+            <div class="reading"><div class="v num">1</div><h3>Unchanged prompt</h3><p>Reported as unchanged. Not every change moves every answer.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="band band-shade">
+        <div class="wrap">
+          <div class="faq">
+            <div>
+              <h2 style="font-size: 44px; line-height: 1.04; letter-spacing: -0.035em">Execution questions.</h2>
+              <p style="margin-top: 14px; max-width: 300px; font-size: 14.5px; color: var(--soft)">
+                The documentation covers delivery configuration; a demo covers your repository.
+              </p>
+            </div>
+            <div class="faq-list">
+              <details open>
+                <summary>Who approves a change? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>Someone on your team, in the pull request or wherever you publish. Butter does not merge, publish or reply on its own.</p>
+              </details>
+              <details>
+                <summary>What if we don't have a repository? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>Every draft is also available as Markdown, ready to paste into whatever site builder you use. The evidence is the same either way.</p>
+              </details>
+              <details>
+                <summary>Does Butter edit our site directly? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>No. It proposes a change through your existing workflow and waits. Direct publishing is not part of the product.</p>
+              </details>
+              <details>
+                <summary>How soon is a change measured? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>After the next tracking run on the affected prompts. Engines recrawl at different speeds, so a short window is reported as a short window rather than a verdict.</p>
+              </details>
+              <details>
+                <summary>Is generated text marked as generated? <i class="ri-add-line" aria-hidden="true"></i></summary>
+                <p>Yes. Drafts carry a generated label in the interface and in the repository, and every claim inside them links to the source it came from.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keep reading -->
+      <section class="band">
+        <div class="wrap">
+          <h2 style="font-size: 28px; letter-spacing: -0.03em; margin-bottom: 26px">Where this comes from</h2>
+          <div class="keep">
+            <a href="/optimization">
+              <div class="cat">Optimization</div>
+              <h3>The ranked plan behind each action</h3>
+              <p>Priority as visible fields, not a score.</p>
+            </a>
+            <a href="/research">
+              <div class="cat">Research</div>
+              <h3>The evidence attached to every draft</h3>
+              <p>Answers, sources and findings.</p>
+            </a>
+            <a href="/monitoring">
+              <div class="cat">Monitoring</div>
+              <h3>The readings that measure the result</h3>
+              <p>Visibility and citations over time.</p>
+            </a>
+            <a href="/pricing">
+              <div class="cat">Pricing</div>
+              <h3>What it costs to run</h3>
+              <p>Open source, self-hosted or implemented.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ctaband">
+        <div class="wrap">
+          <div class="in">
+            <div>
+              <h2>See the whole loop on your repository.</h2>
+              <p>Book a demo and we'll walk from a recorded answer to a reviewable pull request.</p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-brown" href="/pricing">Book a demo <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+              <a class="btn btn-ghost" href="https://github.com/"><i class="ri-github-fill" aria-hidden="true"></i> View GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- include: footer.html -->
+
+    <script type="module">
+      // Same tab behaviour as the homepage; B5 extracts both into src/scripts.
+      document.querySelectorAll('[data-tabs]').forEach((group) => {
+        const tabs = [...group.querySelectorAll('[role="tab"]')];
+        const panels = [...group.querySelectorAll('[data-panel]')];
+        const select = (tab) => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === tab.dataset.tab));
+        };
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => select(tab));
+          tab.addEventListener('keydown', (event) => {
+            const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+            if (!step) return;
+            event.preventDefault();
+            const next = tabs[(index + step + tabs.length) % tabs.length];
+            next.focus();
+            select(next);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
