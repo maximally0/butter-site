@@ -14,7 +14,9 @@
   NODE_VERSION = "22"
 
 [build.processing]
-  skip_processing = false
+  # Netlify injects its "Powered by Netlify" badge script during post-processing.
+  # Skipping processing keeps the markup exactly as the build emits it.
+  skip_processing = true
 
 # Hashed assets and self-hosted fonts never change under the same name.
 [[headers]]
