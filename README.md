@@ -132,12 +132,15 @@ four of them:
 Static output in `dist/`. `netlify.toml` sets the build, long-lived caching for hashed
 assets and fonts, short caching for HTML, security headers and the branded 404.
 
-**Pretty URLs must stay enabled** — every internal link is extensionless (`/pricing`), and
-the host resolves it to `pricing.html`. On another static host, add per-page rewrites or
-rename the build output to directories.
+**The rewrites in `netlify.toml` are load-bearing.** Every internal link is extensionless
+(`/pricing`), and because asset post-processing is switched off, Netlify's pretty-URL pass is
+off with it. Without the explicit `200` rewrites near the bottom of that file, every route
+except `/` falls through the 404 catch-all. **Add a row there when you add a page** — the
+sitemap plugin knows which pages exist, but it cannot teach the host to serve them.
 
-Before launch, set the real origin in `SITE_URL` (`vite.config.js`): canonical tags, the
-sitemap, `robots.txt` and JSON-LD are all derived from it.
+`SITE_URL` in `vite.config.js` is the production origin
+(`https://meltingbutter.paramam.works`); canonical tags, the sitemap, `robots.txt` and
+JSON-LD are all derived from it, so it is the one place a domain change touches.
 
 ## Assets and licences
 

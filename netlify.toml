@@ -1,9 +1,12 @@
 # Butter — deployment configuration.
 #
 # The site is a Vite multi-page static build: one HTML entry per route, no
-# server. Netlify's pretty-URL pass resolves /pricing to /pricing.html, which is
-# why every internal link is extensionless — keep that pass enabled or the
-# whole navigation 404s.
+# server, and every internal link is extensionless (/pricing, /monitoring).
+#
+# Because `skip_processing` is on (see below), Netlify's pretty-URL pass is off
+# too — and that pass was what resolved /pricing to /pricing.html. The explicit
+# rewrites near the bottom of this file are therefore load-bearing, not tidying:
+# without them every route except / falls through the 404 catch-all.
 
 [build]
   command = "npm run build"
@@ -14,10 +17,9 @@
   NODE_VERSION = "22"
 
 [build.processing]
-  # Netlify's HTML asset processing is off: Vite already emits hashed, minified
-  # assets, so a second pass only risks touching markup the build curated.
-  # The "Powered by Netlify" badge is a separate site-level toggle (hud_enabled),
-  # not a build-processing artefact — turning processing off does not remove it.
+  # Off because Vite already emits hashed, minified assets; a second pass only
+  # risks touching markup the build curated. Note this also disables the
+  # pretty-URL pass — hence the rewrite block at the bottom.
   skip_processing = true
 
 # Hashed assets and self-hosted fonts never change under the same name.
@@ -49,6 +51,64 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# ---------------------------------------------------------------------------
+# Route rewrites (200, so the URL a visitor sees keeps its extensionless form).
+#
+# Add one row here when a page is added — the build's sitemap plugin generates
+# sitemap.xml from the pages that exist, but it cannot teach the host to serve
+# them.
+# ---------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/product"
+  to = "/product.html"
+  status = 200
+
+[[redirects]]
+  from = "/monitoring"
+  to = "/monitoring.html"
+  status = 200
+
+[[redirects]]
+  from = "/research"
+  to = "/research.html"
+  status = 200
+
+[[redirects]]
+  from = "/optimization"
+  to = "/optimization.html"
+  status = 200
+
+[[redirects]]
+  from = "/execution"
+  to = "/execution.html"
+  status = 200
+
+[[redirects]]
+  from = "/pricing"
+  to = "/pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/developers"
+  to = "/developers.html"
+  status = 200
+
+[[redirects]]
+  from = "/integrations"
+  to = "/integrations.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/legal"
+  to = "/legal.html"
+  status = 200
 
 # Unknown paths get the branded 404, not a Netlify holding page.
 [[redirects]]
