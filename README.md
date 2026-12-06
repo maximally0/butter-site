@@ -67,6 +67,7 @@ src/partials/                Shared chrome, inlined at build time
   header.html                Announcement strip, navigation, mobile drawer
   footer.html                Footer
 src/scripts/motion.js        Reveals, sticky header, dropdowns, mobile drawer
+src/scripts/effects.js       Butter cursor, parallax, headline split, chart draw-on
 src/styles/
   fonts.css                  @font-face for the self-hosted families
   icons.css                  Trimmed Remix Icon
@@ -74,6 +75,7 @@ src/styles/
   layout.css                 Strip, navigation, footer
   components.css             Product-UI vocabulary: plates, tables, chips, panels, FAQ
   motion.css                 Reveal states, sticky header, micro-interactions
+  effects.css                Per-route signature objects, cursor, parallax, chart draw
   responsive.css             All breakpoint behaviour, in one file
   pages/home.css             Marketing compositions
   pages/product.css          Product-page compositions (shared by several pages)
@@ -119,6 +121,11 @@ four of them:
 - Motion never owns content. The reveal's hidden state only exists once `motion.js` sets
   `html.has-motion`, so a failed bundle leaves complete, static pages. A 2600ms safety net
   forces anything still hidden to visible.
+- Every route has a signature. `<body data-page="…">` is added at build time and selects
+  which butter render leads that page's hero, so eleven pages read as eleven pages without
+  eleven copies of the same markup. Only objects move: the renders drift and parallax, the
+  first heading of a hero reveals word by word, charts draw their recorded series once.
+  Body copy is never animated, and all of it is off under `prefers-reduced-motion`.
 
 ## Deployment
 

@@ -204,3 +204,56 @@ worst case; a phone now takes the 800px file.
 | Images missing `srcset` or dimensions | 0 |
 | Tab panels switched by click and arrow keys | Pass |
 | Console errors during the sweep | 0 |
+
+---
+
+## Round three — character layer and per-page signatures
+
+The complaint was that eleven pages read as one page, and that the site was too quiet for a
+brand made of melting butter. Both were true: only the homepage opened with an object, and
+the motion vocabulary was a single fade-up applied to fifty-two blocks.
+
+### What was added
+
+**A butter cursor.** A small ink core with a buttery blob trailing it, which stretches along
+the direction of travel and settles round when the pointer stops. Over anything clickable the
+blob opens as if pressed into soft fat; over text, code and form controls it withdraws and the
+native caret returns — a missing text caret is a real usability failure, not a style choice.
+Fine pointers only.
+
+**Per-route signature objects.** Nine new renders (melt flow, swirl, layered slices, embossed
+stamp, charcoal plate, cube grid, single drip, pool ripple, splash) were generated and
+self-hosted. `<body data-page="…">` is injected by the SEO plugin at build time, and one CSS
+rule per route selects the render that leads that hero. Eleven pages look different without
+eleven copies of the same markup.
+
+The first attempt failed visibly: the renders were shot on warm tan grounds, so
+`mix-blend-mode: multiply` removed nothing and each object sat in a hard-edged rectangle, like
+a pasted photo. A feathered `mask-image` dissolves the edge into the page regardless of the
+ground colour. The charcoal render is the deliberate exception — it cannot be multiplied into
+cream, so it is presented as a mounted plate.
+
+**Motion.** Hero headlines rise word by word out of clipping boxes; recorded chart series draw
+with `stroke-dashoffset` on their real geometry (axes, gridlines and labels are present from
+the first frame); the brand renders parallax within a bounded 14–34px and drift slowly while in
+view; primary actions pull 5px toward the pointer with a sheen sweep. The homepage landscape
+band carries a large faint splash behind its four-column proof.
+
+### What was deliberately not done
+
+The design gate that ran first warned against cursor-following blobs, tilting screenshots,
+stacked surface effects and default grain, and it was right about the last three. There is no
+tilt on any plate or code pane, no grain overlay, and no second shadow recipe. Body copy is
+never scrubbed, dimmed or staggered — a page where every paragraph fades up is the tell the
+gate names, and the site already had too much of it.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| Overflow and clipped content, 11 pages × 1440 / 390 | 0 |
+| Console errors during the sweep | 0 |
+| Cumulative layout shift at load | 0.006 |
+| Signature object hidden below 1150px (text never covered) | Confirmed |
+| Cursor suppressed over text, code and inputs | Confirmed |
+| Reveals still complete after a full scroll | 52 of 52 |

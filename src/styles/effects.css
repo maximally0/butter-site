@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Butter — effects layer
+   --------------------------------------------------------------------------
+   The character layer, on top of the plain reveal/nav behaviour in motion.css.
+
+   What lives here:
+     1. A butter cursor (fine pointers only).
+     2. Per-route signature objects, so eleven pages stop looking like one page.
+     3. Scroll-linked parallax on the brand renders.
+     4. Headline word reveals, chart draw-on, magnetic primary actions.
+
+   Constraints, all deliberate:
+     - Nothing here moves reading text. Paragraphs are never scrubbed, dimmed
+       or delayed; only objects, charts and the first heading of a hero move.
+     - No layout-property animation: transform and opacity only.
+     - Everything is off for `prefers-reduced-motion` and coarse pointers, and
+       all of it is additive — a failed script leaves a complete static page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Butter cursor
+   --------------------------------------------------------------------------
+   A small ink core with a buttery blob trailing it. The blob stretches along
+   the direction of travel, so fast movement smears it and slow movement lets
+   it settle round. It is suppressed over text, code and form controls, where a
+   missing text caret would be actively harmful.
+   -------------------------------------------------------------------------- */
+
+.kursor,
+.kursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.kursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--brown);
+}
+
+.kursor {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(245, 214, 109, 0.95),
+    rgba(220, 168, 47, 0.6) 62%,
+    rgba(220, 168, 47, 0.28) 100%
+  );
+  mix-blend-mode: multiply;
+  filter: blur(0.4px);
+  opacity: 0.62;
+  transition: opacity var(--dur) var(--ease), width var(--dur) var(--ease),
+    height var(--dur) var(--ease), margin var(--dur) var(--ease);
+}
+
+/* Over something clickable the blob opens up, as if the pointer were pressing
+   into soft butter. The real hover state still does the telling. */
+.kursor.is-hot {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  opacity: 0.34;
+}
+
+.kursor.is-press {
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  opacity: 0.8;
+}
+
+/* Text needs its caret back: the blob withdraws and the native pointer returns. */
+html.cursor-native .kursor,
+html.cursor-native .kursor-dot {
+  opacity: 0;
+}
+
+html.has-cursor.cursor-native,
+html.has-cursor.cursor-native * {
+  cursor: auto !important;
+}
+
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button,
+html.has-cursor summary,
+html.has-cursor [role="tab"] {
+  cursor: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Per-route signature objects
+   --------------------------------------------------------------------------
+   Each page leads with a different render of the same material, positioned in
+   the hero's free right-hand space. The object is a pseudo-element, so eleven
+   pages did not need eleven markup edits and the content stays identical.
+
+   Multiply lets the renders' white studio ground drop out against cream; the
+   charcoal render is the exception and is presented as a mounted plate.
+   -------------------------------------------------------------------------- */
+
+.phero {
+  position: relative;
+}
+
+.phero::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: min(36vw, 430px);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  /* Parallax comes from --par, set by effects.js on .phero. */
+  transform: translate3d(0, var(--par, 0px), 0);
+  opacity: 0.95;
+  /* The renders were shot on warm tan studio grounds that multiply cannot
+     remove — the box edge stayed visible and read as a pasted photo. A feathered
+     mask dissolves the edge into the page on every render at once, so the object
+     sits on the surface rather than on top of it. */
+  -webkit-mask-image: radial-gradient(
+    closest-side at 50% 48%,
+    #000 54%,
+    rgba(0, 0, 0, 0.4) 78%,
+    transparent 97%
+  );
+  mask-image: radial-gradient(
+    closest-side at 50% 48%,
+    #000 54%,
+    rgba(0, 0, 0, 0.4) 78%,
+    transparent 97%
+  );
+}
+
+body[data-page="monitoring"] .phero::after {
+  background-image: url("/images/butter-melt-flow-800.jpg");
+}
+
+body[data-page="research"] .phero::after {
+  background-image: url("/images/butter-swirl-800.jpg");
+  width: min(32vw, 380px);
+}
+
+body[data-page="optimization"] .phero::after {
+  background-image: url("/images/butter-layers-800.jpg");
+  width: min(34vw, 400px);
+}
+
+body[data-page="execution"] .phero::after {
+  background-image: url("/images/butter-stamp-800.jpg");
+  width: min(31vw, 370px);
+}
+
+body[data-page="integrations"] .phero::after {
+  background-image: url("/images/butter-grid-800.jpg");
+  width: min(33vw, 390px);
+}
+
+body[data-page="about"] .phero::after {
+  background-image: url("/images/butter-drip-800.jpg");
+  width: min(26vw, 320px);
+}
+
+body[data-page="pricing"] .phero::after {
+  background-image: url("/images/butter-pool-ripple-800.jpg");
+  width: min(30vw, 360px);
+  top: 26px;
+}
+
+/* The charcoal render cannot be multiplied into cream, so it becomes a mounted
+   plate in the hero — the one page whose object is a photographic card. */
+body[data-page="developers"] .phero::after {
+  background-image: url("/images/butter-dark-800.jpg");
+  mix-blend-mode: normal;
+  background-size: cover;
+  width: min(34vw, 400px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-plate);
+  box-shadow: var(--sh-lg);
+  opacity: 1;
+  /* This one is deliberately a mounted card, so it keeps its hard edge. */
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Larger sources where the viewport can use them. */
+@media (min-width: 1200px) {
+  body[data-page="monitoring"] .phero::after,
+  body[data-page="research"] .phero::after,
+  body[data-page="optimization"] .phero::after,
+  body[data-page="execution"] .phero::after,
+  body[data-page="integrations"] .phero::after,
+  body[data-page="about"] .phero::after,
+  body[data-page="pricing"] .phero::after {
+    background-image: none;
+  }
+
+  body[data-page="monitoring"] .phero::after {
+    background-image: url("/images/butter-melt-flow.jpg");
+  }
+
+  body[data-page="research"] .phero::after {
+    background-image: url("/images/butter-swirl.jpg");
+  }
+
+  body[data-page="optimization"] .phero::after {
+    background-image: url("/images/butter-layers.jpg");
+  }
+
+  body[data-page="execution"] .phero::after {
+    background-image: url("/images/butter-stamp.jpg");
+  }
+
+  body[data-page="integrations"] .phero::after {
+    background-image: url("/images/butter-grid.jpg");
+  }
+
+  body[data-page="about"] .phero::after {
+    background-image: url("/images/butter-drip.jpg");
+  }
+
+  body[data-page="pricing"] .phero::after {
+    background-image: url("/images/butter-pool-ripple.jpg");
+  }
+
+  body[data-page="developers"] .phero::after {
+    background-image: url("/images/butter-dark.jpg");
+  }
+}
+
+/* The hero text must never sit under the object on a narrow screen. */
+@media (max-width: 1150px) {
+  .phero::after {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Parallax
+   --------------------------------------------------------------------------
+   effects.js writes --par (a bounded px offset) and these rules consume it.
+   Only objects move; text never does.
+   -------------------------------------------------------------------------- */
+
+.cube img,
+.pcube img {
+  transform: translate3d(0, var(--par, 0px), 0);
+  will-change: transform;
+}
+
+/* A slow drift so the object is never completely inert while it is in view.
+   Seven seconds is slow enough to read as breathing, not as animation. */
+@keyframes butter-drift {
+  from {
+    transform: translate3d(0, calc(var(--par, 0px) - 5px), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--par, 0px) + 5px), 0);
+  }
+}
+
+.cube img {
+  animation: butter-drift 7s ease-in-out infinite alternate;
+}
+
+/* --------------------------------------------------------------------------
+   4. Headline reveals
+   --------------------------------------------------------------------------
+   Hero headings are split into words by effects.js. Each word rides inside an
+   overflow-hidden box, so the line appears to rise out of the page rather than
+   fade into it. Body copy is deliberately untouched.
+   -------------------------------------------------------------------------- */
+
+html.has-effects .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+html.has-effects .w > span {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0);
+}
+
+html.has-effects h1.is-in .w > span {
+  transform: none;
+  transition: transform 0.82s var(--ease-out);
+  transition-delay: calc(var(--w, 0) * 42ms);
+}
+
+/* --------------------------------------------------------------------------
+   5. Charts that draw themselves
+   --------------------------------------------------------------------------
+   Only recorded series draw, and only once. Gridlines and axes are present from
+   the first frame — a chart that grows its own skeleton is theatre.
+   -------------------------------------------------------------------------- */
+
+.chart polyline {
+  transition: stroke-dashoffset 1.15s var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   6. Primary actions
+   -------------------------------------------------------------------------- */
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) - 1px), 0);
+  transition: background var(--dur-fast) var(--ease),
+    transform 0.22s var(--ease-out), box-shadow var(--dur-fast) var(--ease);
+}
+
+/* A thin sheen crosses the fill on hover, like light over a soft surface. */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.62s var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   7. Home landscape band wash
+   --------------------------------------------------------------------------
+   One section carries a large, faint splash behind its content so the homepage
+   has a material moment between the hero and the modules.
+   -------------------------------------------------------------------------- */
+
+body[data-page="home"] #landscape {
+  position: relative;
+  isolation: isolate;
+  /* The wash is deliberately larger than the band so it bleeds off the edge.
+     Without this it would extend the document and make the page pan sideways. */
+  overflow: hidden;
+}
+
+body[data-page="home"] #landscape::before {
+  content: "";
+  position: absolute;
+  inset: -80px -60px -120px auto;
+  right: 0;
+  width: min(52vw, 760px);
+  background: url("/images/butter-splash-800.jpg") no-repeat right bottom;
+  background-size: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -1;
+  /* Same edge problem as the hero objects, same fix. */
+  -webkit-mask-image: radial-gradient(
+    ellipse at 72% 62%,
+    #000 38%,
+    rgba(0, 0, 0, 0.35) 68%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    ellipse at 72% 62%,
+    #000 38%,
+    rgba(0, 0, 0, 0.35) 68%,
+    transparent 92%
+  );
+}
+
+@media (min-width: 1200px) {
+  body[data-page="home"] #landscape::before {
+    background-image: url("/images/butter-splash-1400.jpg");
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Off switches
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .kursor,
+  .kursor-dot {
+    display: none !important;
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: auto !important;
+  }
+
+  .phero::after,
+  .cube img,
+  .pcube img {
+    transform: none !important;
+    animation: none !important;
+  }
+
+  html.has-effects .w > span,
+  html.has-effects h1.is-in .w > span {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .chart polyline {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .btn-primary,
+  .btn-primary::after {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .kursor,
+  .kursor-dot {
+    display: none !important;
+  }
+
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: auto !important;
+  }
+
+  .phero::after {
+    transform: none !important;
+  }
+
+  .cube img {
+    animation: none;
+  }
+}

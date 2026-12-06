@@ -67,6 +67,7 @@ function htmlSeo() {
       handler(html, ctx) {
         const file = path.basename(ctx.filename);
         const url = SITE_URL + pagePath(file);
+        const page = file === 'index.html' ? 'home' : file.replace(/\.html$/, '');
 
         const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [, 'Butter'])[1].trim();
         const description = (
@@ -117,7 +118,15 @@ function htmlSeo() {
           `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
         ].join('\n    ');
 
-        return html.replace('</head>', `    ${block}\n  </head>`);
+        // Route identity on <body>. Per-page signature objects, parallax and the
+        // effects layer key off this attribute, so eleven pages did not need
+        // eleven copies of the same markup to look different.
+        const withRoute = html.replace(
+          /<body(\s[^>]*)?>/,
+          (_match, attrs = '') => `<body data-page="${page}"${attrs}>`,
+        );
+
+        return withRoute.replace('</head>', `    ${block}\n  </head>`);
       },
     },
   };
