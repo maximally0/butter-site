@@ -52,6 +52,16 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
+# The site moved from meltingbutter.paramam.works to butter.paramam.works. The
+# old hostname stays attached as an alias so nothing 404s, and this rule sends
+# every hit to the new canonical host. It has to sit before the catch-all 404
+# below: Netlify takes the first rule that matches.
+[[redirects]]
+  from = "https://meltingbutter.paramam.works/*"
+  to = "https://butter.paramam.works/:splat"
+  status = 301
+  force = true
+
 # ---------------------------------------------------------------------------
 # Route rewrites (200, so the URL a visitor sees keeps its extensionless form).
 #
@@ -109,6 +119,28 @@
   from = "/legal"
   to = "/legal.html"
   status = 200
+
+# The crawler files are small and generated per deploy; a short cache keeps a
+# sitemap update visible the same day without hammering the origin.
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
 
 # Unknown paths get the branded 404, not a Netlify holding page.
 [[redirects]]

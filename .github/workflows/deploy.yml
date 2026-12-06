@@ -33,10 +33,14 @@ jobs:
           test -f dist/index.html
           test -f dist/sitemap.xml
           test -f dist/robots.txt
+          test -f dist/llms.txt
           test -f dist/404.html
+          grep -q 'https://butter.paramam.works' dist/sitemap.xml
+          grep -q 'https://butter.paramam.works/llms.txt' dist/robots.txt || true
           pages=$(ls dist/*.html | wc -l)
           echo "HTML files: $pages"
           test "$pages" -ge 11
+          ! grep -rq 'meltingbutter.paramam.works' dist
 
       - name: Deploy to Netlify
         run: npx --yes netlify-cli@23 deploy --prod --dir=dist --message "$GITHUB_SHA"
