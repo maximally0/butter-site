@@ -1,46 +1,46 @@
 {
   "index": {
-    "hash": "4b3aa48518f1f083c2aa12f6cdc0abd8b5e31a6a",
+    "hash": "3caf8639e70f41c3dc14011857bcaf8efe38efa7",
     "date": "2026-12-06"
   },
   "product": {
-    "hash": "a96d97db9c30f0cf18ab2935fc5034fddc832a2c",
+    "hash": "6f8530c053272a641a59fb2ef2b6b06d8506c3c2",
     "date": "2026-12-06"
   },
   "monitoring": {
-    "hash": "15d39994395da74e204efdbad836aed6c4abbe86",
+    "hash": "b2d8b77c20fddfbfb78103c85705ef02b52e6406",
     "date": "2026-12-06"
   },
   "research": {
-    "hash": "6df96620bf94156be46bf3194b539b60ed6579b8",
+    "hash": "c6d9f08f116674012d42033ea29c49d6d7dd5081",
     "date": "2026-12-06"
   },
   "optimization": {
-    "hash": "2ea84ac00433676b4db46de7a54639541d935e3d",
+    "hash": "730fc52dddb4abb1d190ae0dd1fa354767a5a7da",
     "date": "2026-12-06"
   },
   "execution": {
-    "hash": "31e47dc6268966de35e84fa452a9fa2568293a4c",
+    "hash": "2a3d79f9cfb8258535944a87f1d7168792c50e73",
     "date": "2026-12-06"
   },
   "developers": {
-    "hash": "814df7e988de9a800ce965dd236c85a883e2f8ad",
+    "hash": "100be11137e18554113485d1528ae1b58f8321e5",
     "date": "2026-12-06"
   },
   "integrations": {
-    "hash": "6ae1f1e0affc88734c188baea7d38daf36dbfb37",
+    "hash": "43dd2fa4aaae88a82e409e854a2babdf439fc40d",
     "date": "2026-12-06"
   },
   "pricing": {
-    "hash": "3d13838ac520dde512de6da7c89803ee651cb4e2",
+    "hash": "3305e12b543bb9a83f5758e5713d40dca4680767",
     "date": "2026-12-06"
   },
   "about": {
-    "hash": "d065c534ac9b8b69ac22f0d7355ef48a436447ec",
+    "hash": "61614d4df8c8bef5fd414cb73544fb7843adb2aa",
     "date": "2026-12-06"
   },
   "legal": {
-    "hash": "1890b90c97662327d5afaa0b63cd6084398372ac",
+    "hash": "b83f5ab41c3aa535575f0e0b55e129d3a169cba9",
     "date": "2026-12-06"
   }
 }

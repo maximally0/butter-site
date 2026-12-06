@@ -178,6 +178,13 @@ function htmlSeo() {
           '@id': `${SITE_URL}/#organization`,
           name: 'Butter',
           url: SITE_URL,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${SITE_URL}/images/logo-512.png`,
+            width: 512,
+            height: 512,
+          },
+          image: `${SITE_URL}/images/og-card.png`,
           description:
             'Open-source AI discovery and visibility infrastructure. Self-hosted, or implemented for you.',
         };
